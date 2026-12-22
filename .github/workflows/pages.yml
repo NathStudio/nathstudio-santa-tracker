@@ -42,8 +42,11 @@ jobs:
         run: |
           mkdir site
           cp -r dist/prod/. site/
-          mkdir -p site/static
-          cp -r dist/static/. site/static/
+          # The release puts static files under <baseurl>/<build>/ inside prod; Pages serves the
+          # site under /nathstudio-santa-tracker/, so move them to site/static/<build>/.
+          rm -rf site/static
+          cp -r dist/prod/nathstudio-santa-tracker/static site/static
+          rm -rf site/nathstudio-santa-tracker
           cp site/index.html site/404.html
           touch site/.nojekyll
       - uses: actions/upload-pages-artifact@v3
