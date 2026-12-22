@@ -31,6 +31,8 @@ jobs:
           npm ci --ignore-scripts
           ln -s ../node_modules static/node_modules || true
       - name: Build
+        env:
+          NODE_OPTIONS: --max-old-space-size=6144
         run: node release.js --baseurl /nathstudio-santa-tracker/static/ --build v1 --default-only
       - name: Inspect dist
         run: |
