@@ -30,9 +30,18 @@ jobs:
         run: |
           npm ci --ignore-scripts
           ln -s ../node_modules static/node_modules || true
+      - name: Limit languages
+        run: |
+          # Building all 46 languages exhausts the runner's memory; keep the main ones.
+          KEEP=" en fr fr-CA es es-419 de it pt-BR pt-PT nl ja ko zh-CN ru pl sv "
+          for f in _messages/*.json; do
+            l=$(basename "$f" .json)
+            case "$KEEP" in *" $l "*) ;; *) rm "$f" ;; esac
+          done
+          ls _messages
       - name: Build
         env:
-          NODE_OPTIONS: --max-old-space-size=6144
+          NODE_OPTIONS: --max-old-space-size=10240
         run: node release.js --baseurl /nathstudio-santa-tracker/static/ --build v1
       - name: Inspect dist
         run: |
