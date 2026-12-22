@@ -104,6 +104,9 @@ export function normalizeLang(lang) {
 export function resolveProdURL(location) {
   const data = params.read(location.search);
   let pathname = pathnameForLocation(location);
+  if (basePath && (pathname === basePath || pathname.startsWith(basePath + '/'))) {
+    pathname = pathname.substr(basePath.length) || '/';
+  }
 
   // Strip secret development URLs.
   const matchDev = pathname.match(/^\/\w+-\w{24,30}\//);
