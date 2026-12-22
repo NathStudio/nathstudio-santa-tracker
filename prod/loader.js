@@ -60,26 +60,8 @@ window.addEventListener('beforeinstallprompt', (event) => {
 window.sw = null;
 let hasInstalledServiceWorker = false;
 
-if ('serviceWorker' in navigator) {
-  // Register the SW in the served language, not the request language (as this isn't available
-  // on the naked domain anyway).
-  const params = new URLSearchParams();
-  if (isProd) {
-    params.set('baseurl', config.baseurl);
-  }
-  window.sw = navigator.serviceWorker.register(`/sw.js?${params.toString()}`).catch((err) => {
-    console.warn('sw failed to register', err);
-    return null;
-  });
-  hasInstalledServiceWorker = Boolean(navigator.serviceWorker.controller);
-
-  navigator.serviceWorker.addEventListener('controllerchange', () => {
-    loaded = true;  // pretend that we're loaded, so that Safari doesn't send us to an error page
-    window.location.reload();
-  });
-}
-
-
+// NathStudio: the service worker assumes the site lives at the domain root, so it is disabled
+// for this sub-path deployment.
 // Load support code for fallback browsers like IE11, non-Chromium Edge, and friends. This is
 // needed before using Firebase, as it requires Promise and fetch. This always uses the deployed
 // static version, as we only potentially replace it below after Firebase is ready.

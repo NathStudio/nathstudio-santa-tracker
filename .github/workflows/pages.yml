@@ -44,6 +44,7 @@ jobs:
           cp -r dist/prod/. site/
           mkdir -p site/static
           cp -r dist/static/. site/static/
+          cp site/index.html site/404.html
           touch site/.nojekyll
       - uses: actions/upload-pages-artifact@v3
         with:

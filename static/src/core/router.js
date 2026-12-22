@@ -29,6 +29,15 @@ import isAndroid from './android.js';
  */
 const simplePathMatcher = /^\/?(?:|(@?\w+)\.html)$/;
 
+/**
+ * Optional sub-path the site is served under (e.g. "/repo-name" on GitHub Pages), configured via
+ * `<meta name="santa-base" content="/repo-name">`. Blank when served from the domain root.
+ */
+const basePath = (() => {
+  const meta = document.querySelector('meta[name="santa-base"]');
+  return ((meta && meta.content) || '').replace(/\/+$/, '');
+})();
+
 
 /**
  * JSON clone helper.
@@ -121,7 +130,7 @@ export function resolveProdURL(location) {
   const matchScene = simplePathMatcher.exec(pathname);
   const route = normalizeRoute(matchScene && matchScene[1]);
 
-  let scope = `${location.origin}/`;
+  let scope = `${location.origin}${basePath}/`;
   if (requestLang) {
     scope += `intl/${normalizeLang(requestLang)}/`;
   }
