@@ -30,7 +30,7 @@ var defaults = {
   switchOff: false,
   upgradeToVersion: '',
   sceneRedirect: {'educators':'familyguide','press':'familyguide','tracker':'','village':''},
-  routeUrl: 'https://firebasestorage.googleapis.com/v0/b/santa-tracker-firebase.appspot.com/o/route%2Fsanta_|LANG|.json?alt=media&2018b',
+  routeUrl: 'https://firebasestorage.googleapis.com/v0/b/nathstudio-santa-tracker.firebasestorage.app/o/route%2Fsanta_|LANG|.json?alt=media&2018b',
   sceneLock: {},
   videos: ['carpool','comroom','jingle','liftoff','museum','office','onvacation','penguinproof','reindeerworries','reload','santasback','satellite','selfies','slackingoff','takeoff','temptation','tired','wheressanta','workshop','likealight','yulelog'],
   refreshEvery: 60,  // this is low, _because_ we're offline
