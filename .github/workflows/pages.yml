@@ -33,7 +33,7 @@ jobs:
       - name: Build
         env:
           NODE_OPTIONS: --max-old-space-size=6144
-        run: node release.js --baseurl /nathstudio-santa-tracker/static/ --build v1 --default-only
+        run: node release.js --baseurl /nathstudio-santa-tracker/static/ --build v1
       - name: Inspect dist
         run: |
           find dist -maxdepth 3 -type d | head -50
@@ -47,6 +47,12 @@ jobs:
           rm -rf site/static
           cp -r dist/prod/nathstudio-santa-tracker/static site/static
           rm -rf site/nathstudio-santa-tracker
+          # Non-default languages are built into intl/<lang>_ALL; serve them at intl/<lang>/.
+          if [ -d site/intl ]; then
+            for d in site/intl/*_ALL; do mv "$d" "${d%_ALL}"; done
+            (cd site/intl && ls -d */ | tr -d / | sed 's/.*/"&"/' | paste -sd, | sed 's/^/[/;s/$/,"en"]/' > langs.json)
+            cat site/intl/langs.json
+          fi
           cp site/index.html site/404.html
           touch site/.nojekyll
       - uses: actions/upload-pages-artifact@v3

@@ -29,6 +29,43 @@ import isAndroidTWA from './src/android-twa.js';
 
 window.santaConfig = config;
 
+// NathStudio: the static host cannot pick a language from Accept-Language, so on the first visit
+// to the default (English) page send the user to their browser language, if we built it.
+(function() {
+  const meta = document.querySelector('meta[name="santa-base"]');
+  const base = ((meta && meta.content) || '').replace(/\/+$/, '');
+  const onRoot = location.pathname.indexOf(base + '/intl/') !== 0;
+  if (!meta || !onRoot || location.search.indexOf('nolang') !== -1) {
+    return;
+  }
+  try {
+    if (localStorage.getItem('santaLangChecked')) {
+      return;
+    }
+    localStorage.setItem('santaLangChecked', '1');
+  } catch (e) {
+    return;
+  }
+  fetch(base + '/intl/langs.json').then((r) => r.json()).then((langs) => {
+    const wanted = (navigator.languages || [navigator.language || 'en']);
+    for (const raw of wanted) {
+      const full = raw.replace('_', '-');
+      const short = full.split('-')[0];
+      const match = langs.find((l) => l.toLowerCase() === full.toLowerCase()) ||
+          langs.find((l) => l.toLowerCase() === short.toLowerCase());
+      if (short.toLowerCase() === 'en' && !match) {
+        return;  // English is the default page
+      }
+      if (match) {
+        if (match !== 'en') {
+          location.replace(base + '/intl/' + match + '/' + location.search + location.hash);
+        }
+        return;
+      }
+    }
+  }).catch(() => {});
+}());
+
 const documentLang = document.documentElement.lang || null;
 // `lang="en"` is added in prod OR when running in dev. So we can infer prod-ness by checking if it's set (and ensuring we're not dev).
 const isProd = (documentLang !== null) && !config.isDev;

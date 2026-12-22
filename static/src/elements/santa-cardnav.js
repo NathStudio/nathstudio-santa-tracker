@@ -227,7 +227,11 @@ export class SantaCardNavElement extends LitElement {
   }
 
   _onLanguageChange(ev) {
-    window.location = `/intl/${ev.target.value}/`;
+    // The site may be served under a sub-path (see `<meta name="santa-base">`).
+    const meta = document.querySelector('meta[name="santa-base"]');
+    const base = ((meta && meta.content) || '').replace(/\/+$/, '');
+    const lang = ev.target.value;
+    window.location = lang === 'en' ? `${base}/` : `${base}/intl/${lang}/`;
   }
 }
 
